@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2013-2019 The Linux Foundation. All rights reserved.
+ * Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
  *
  * Previously licensed under the ISC license by Qualcomm Atheros, Inc.
  *
@@ -135,7 +136,7 @@ static inline void hif_release_ramdump_mem(unsigned long *address)
 }
 #endif
 #endif
-static A_STATUS
+static int
 ath_hif_sdio_probe(void *context, void *hif_handle)
 {
     int ret = 0;
@@ -293,7 +294,7 @@ ol_ath_sdio_configure(hif_softc_t hif_sc, struct net_device *dev, hif_handle_t *
     return ret;
 }
 
-static A_STATUS
+static int
 ath_hif_sdio_remove(void *context, void *hif_handle)
 {
     ENTER();
