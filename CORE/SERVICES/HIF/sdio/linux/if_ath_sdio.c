@@ -76,7 +76,6 @@
 struct ol_pl_os_dep_funcs *g_ol_pl_os_dep_funcs = NULL;
 #endif
 
-typedef void * hif_handle_t;
 typedef void * hif_softc_t;
 
 extern int hdd_wlan_startup(struct device *dev, void *hif_sc);
@@ -338,21 +337,21 @@ ath_hif_sdio_remove(void *context, void *hif_handle)
     return 0;
 }
 
-static A_STATUS
+static int
 ath_hif_sdio_suspend(void *context)
 {
 	pr_debug("%s TODO\n", __func__);
 	return 0;
 }
 
-static A_STATUS
+static int
 ath_hif_sdio_resume(void *context)
 {
 	pr_debug("%s TODO\n", __func__);
 	return 0;
 }
 
-static A_STATUS
+static int
 ath_hif_sdio_power_change(void *context, A_UINT32 config)
 {
     printk(KERN_INFO "ol_ath_sdio_power change TODO\n");

@@ -231,7 +231,7 @@ void hdd_softap_tx_resume_cb(void *adapter_context,
 
   @return         : NETDEV_TX_OK
   ===========================================================================*/
-int __hdd_softap_hard_start_xmit(struct sk_buff *skb, struct net_device *dev)
+netdev_tx_t __hdd_softap_hard_start_xmit(struct sk_buff *skb, struct net_device *dev)
 {
    WLANTL_ACEnumType ac;
    hdd_adapter_t *pAdapter = (hdd_adapter_t *)netdev_priv(dev);
@@ -495,9 +495,9 @@ drop_list:
 
 }
 
-int hdd_softap_hard_start_xmit(struct sk_buff *skb, struct net_device *dev)
+netdev_tx_t hdd_softap_hard_start_xmit(struct sk_buff *skb, struct net_device *dev)
 {
-	int ret;
+	netdev_tx_t ret;
 
 	vos_ssr_protect(__func__);
 	ret = __hdd_softap_hard_start_xmit(skb, dev);
