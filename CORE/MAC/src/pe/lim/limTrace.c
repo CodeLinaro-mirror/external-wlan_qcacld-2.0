@@ -122,7 +122,7 @@ static tANI_U8* __limTraceGetMgmtDropReasonString( tANI_U16 dropReason )
 
 void limTraceInit(tpAniSirGlobal pMac)
 {
-    vosTraceRegister(VOS_MODULE_ID_PE, (tpvosTraceCb)&limTraceDump);
+    vosTraceRegister(VOS_MODULE_ID_PE, limTraceDump);
 }
 
 
