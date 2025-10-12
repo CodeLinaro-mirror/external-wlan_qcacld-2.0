@@ -137,6 +137,7 @@ extern int hdd_hostapd_stop (struct net_device *dev);
 #include "tl_shim.h"
 #include "wlan_hdd_oemdata.h"
 #include "sirApi.h"
+#include "wlan_hdd_sysfs_peer_tid_rate.h"
 
 #ifdef CNSS_GENL
 #include <net/cnss_nl.h>
@@ -12609,6 +12610,7 @@ hdd_adapter_t *hdd_open_adapter(hdd_context_t *hdd_ctx,
 		hddLog(LOGE, "FAILED TO SET RTSCTS Profile ret:%d", ret);
 
 	hdd_create_tsf_file(adapter);
+	hdd_sysfs_peer_tid_rate_create(adapter);
 
 	return adapter;
 
@@ -12676,6 +12678,7 @@ VOS_STATUS hdd_close_adapter( hdd_context_t *pHddCtx, hdd_adapter_t *pAdapter,
    pAdapterNode = pCurrent;
    if( VOS_STATUS_SUCCESS == status )
    {
+      hdd_sysfs_peer_tid_rate_destroy(pAdapter);
       hdd_remove_tsf_file(pAdapter);
       wlan_hdd_clear_concurrency_mode(pHddCtx, pAdapter->device_mode);
       hdd_deinit_packet_filtering(pAdapterNode->pAdapter);
@@ -18223,6 +18226,8 @@ int hdd_wlan_startup(struct device *dev, v_VOID_t *hif_sc)
    sme_set_chip_pwr_save_fail_cb(pHddCtx->hHal,
                                  hdd_chip_pwr_save_fail_detected_cb);
    sme_enable_aid_by_user(pHddCtx->hHal, pHddCtx->cfg_ini->aid_by_user);
+
+   hdd_clear_tid_rate_peer_table();
 
    wlan_comp.status = 0;
    complete(&wlan_comp.wlan_start_comp);

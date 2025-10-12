@@ -588,6 +588,8 @@ typedef enum {
     /** unmap response with peer ids */
     WMI_PEER_UNMAP_RESPONSE_CMDID,
 
+    /** Customize MCS range for specific tid */
+    WMI_PEER_TID_RATE_CUSTOM_CMDID=WMI_PEER_CREATE_CMDID+38,
 
     /* beacon/management specific commands */
 
@@ -28152,6 +28154,23 @@ typedef struct {
     /** Return status. 0 for success, non-zero otherwise */
     A_UINT32 status;
 } wmi_ocb_set_sched_event_fixed_param;
+
+/**
+ * This command is sent from WLAN host driver to firmware for
+ * customizing MCS range & retry count for specific TID of specific peer
+ */
+typedef struct {
+	A_UINT32 tlv_header;
+	A_UINT32 vdev_id;
+	wmi_mac_addr peer_macaddr; /* Peer MAC address */
+	A_UINT32 tid;
+	/* on_off:
+	* Rate customization enable/disable. 1 for enable and 0 for disable.
+	*/
+	A_UINT32 on_off;
+	A_UINT32 bw; /* Unit MHz */
+	A_UINT32 retry_count;
+} wmi_peer_tid_rate_custom_cmd_fixed_param;
 
 /*****************************************************************************
  * END DEPRECATED

@@ -838,6 +838,9 @@ struct sir_mgmt_msg {
 #define SIR_HAL_SET_MULTICAST_AUTO_RATE     (SIR_HAL_ITC_MSG_TYPES_BEGIN + 392)
 #define SIR_HAL_SET_MULTICAST_STA           (SIR_HAL_ITC_MSG_TYPES_BEGIN + 393)
 #endif
+#ifdef WLAN_PEER_TID_RATE_CTRL
+#define SIR_HAL_PEER_TID_RATE_CUSTOM        (SIR_HAL_ITC_MSG_TYPES_BEGIN + 398)
+#endif
 #define SIR_HAL_MSG_TYPES_END               (SIR_HAL_MSG_TYPES_BEGIN + 0x1FF)
 
 // CFG message types

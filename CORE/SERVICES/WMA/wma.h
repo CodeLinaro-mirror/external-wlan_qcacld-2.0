@@ -224,6 +224,7 @@
 #define WMA_BEACON_TX_RATE_48_M           480
 #define WMA_BEACON_TX_RATE_54_M           540
 
+#define MAX_RATE_CODE_NUM 28
 /*
  * ds_mode: distribution system mode
  * @IEEE80211_NO_DS: NO DS at either side
@@ -2004,5 +2005,17 @@ struct wmi_peer_cfr_capture_conf {
     u32 periodicity;
     u32 bandwidth;
     u32 capture_method;
+};
+
+struct wmi_host_peer_tid_rate {
+	bool valid;
+	uint32_t vdev_id;
+	uint8_t peer_mac[6];
+	uint32_t tid;
+	uint32_t on_off;
+	uint32_t bw;
+	uint32_t retry_count;
+	uint32_t num_rate_code;
+	uint32_t rate_codes[MAX_RATE_CODE_NUM];
 };
 #endif

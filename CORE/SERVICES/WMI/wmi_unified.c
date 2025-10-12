@@ -372,6 +372,7 @@ static u_int8_t* get_wmi_cmd_string(WMI_CMD_ID wmi_command)
 
 		/** Rate-control specific commands */
 		CASE_RETURN_STRING(WMI_PEER_RATE_RETRY_SCHED_CMDID);
+		CASE_RETURN_STRING(WMI_PEER_TID_RATE_CUSTOM_CMDID);
 
 		/** WLAN Profiling commands. */
 		CASE_RETURN_STRING(WMI_WLAN_PROFILE_TRIGGER_CMDID);

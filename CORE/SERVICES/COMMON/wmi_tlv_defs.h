@@ -1091,6 +1091,7 @@ typedef enum {
     WMITLV_TAG_STRUC_wmi_audio_aggr_set_sched_method,
     WMITLV_TAG_STRUC_wmi_audio_aggr_get_sched_method,
     WMITLV_TAG_STRUC_wmi_audio_aggr_sched_method_event_fixed_param,
+    WMITLV_TAG_STRUC_wmi_peer_tid_rate_custom_cmd_fixed_param=1303,
 } WMITLV_TAG_ID;
 
 /*
@@ -1511,6 +1512,7 @@ typedef enum {
     OP(WMI_AUDIO_AGGR_SET_RTSCTS_CONFIG_CMDID) \
     OP(WMI_AUDIO_AGGR_SET_SCHED_METHOD_CMDID) \
     OP(WMI_AUDIO_AGGR_GET_SCHED_METHOD_CMDID) \
+    OP(WMI_PEER_TID_RATE_CUSTOM_CMDID) \
     /* add new CMD_LIST elements above this line */
 
 
@@ -4236,6 +4238,13 @@ WMITLV_CREATE_PARAM_STRUC(WMI_AUDIO_AGGR_SET_SCHED_METHOD_CMDID);
 #define WMITLV_TABLE_WMI_AUDIO_AGGR_GET_SCHED_METHOD_CMDID(id,op,buf,len) \
     WMITLV_ELEM(id,op,buf,len, WMITLV_TAG_STRUC_wmi_audio_aggr_get_sched_method,wmi_audio_aggr_get_sched_method_cmd_fixed_param, fixed_param, WMITLV_SIZE_FIX)
 WMITLV_CREATE_PARAM_STRUC(WMI_AUDIO_AGGR_GET_SCHED_METHOD_CMDID);
+
+/* peer tid rate customization cmd */
+#define WMITLV_TABLE_WMI_PEER_TID_RATE_CUSTOM_CMDID(id,op,buf,len) \
+    WMITLV_ELEM(id,op,buf,len, WMITLV_TAG_STRUC_wmi_peer_tid_rate_custom_cmd_fixed_param, wmi_peer_tid_rate_custom_cmd_fixed_param, fixed_param, WMITLV_SIZE_FIX) \
+    WMITLV_ELEM(id,op,buf,len, WMITLV_TAG_ARRAY_UINT32, A_UINT32, rate_code, WMITLV_SIZE_VAR)
+WMITLV_CREATE_PARAM_STRUC(WMI_PEER_TID_RATE_CUSTOM_CMDID);
+
 /************************** TLV definitions of WMI events *******************************/
 
 /* Service Ready event */

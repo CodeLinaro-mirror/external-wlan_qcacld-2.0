@@ -33748,6 +33748,76 @@ static void wma_process_unit_test_cmd(WMA_HANDLE handle,
 	return;
 }
 
+#ifdef WLAN_PEER_TID_RATE_CTRL
+/**
+ * wma_process_peer_tid_rate_custom_cmd() - send peer tid rate custom command to fw.
+ * @handle: wma handle
+ * @tid_rate: peer tid rate custom parameter
+ *
+ * This function send peer tid rate custom command to fw.
+ *
+ * Return: NONE
+ */
+static void wma_process_peer_tid_rate_custom_cmd(WMA_HANDLE handle,
+				struct wmi_host_peer_tid_rate *tid_rate)
+{
+	tp_wma_handle wma_handle = (tp_wma_handle) handle;
+	wmi_peer_tid_rate_custom_cmd_fixed_param *cmd;
+	wmi_buf_t wmi_buf;
+	uint8_t *buf_ptr;
+	int i;
+	uint16_t len, rate_code_tlv_len;
+	uint32_t *rate_codes;
+
+	rate_code_tlv_len =
+		WMI_TLV_HDR_SIZE + tid_rate->num_rate_code * sizeof(uint32_t);
+	len = sizeof(wmi_peer_tid_rate_custom_cmd_fixed_param) + rate_code_tlv_len;
+	if (!wma_handle || !wma_handle->wmi_handle) {
+		WMA_LOGE("%s: WMA is closed, can not issue peer tid rate custom cmd",
+			 __func__);
+		return;
+	}
+
+	wmi_buf = wmi_buf_alloc(wma_handle->wmi_handle, len);
+	if (!wmi_buf) {
+		WMA_LOGE("%s: wmai_buf_alloc failed", __func__);
+		return;
+	}
+
+	cmd = (wmi_peer_tid_rate_custom_cmd_fixed_param *) wmi_buf_data(wmi_buf);
+	buf_ptr = (uint8_t *) cmd;
+	WMITLV_SET_HDR(&cmd->tlv_header,
+		       WMITLV_TAG_STRUC_wmi_peer_tid_rate_custom_cmd_fixed_param,
+		       WMITLV_GET_STRUCT_TLVLEN(
+		       wmi_peer_tid_rate_custom_cmd_fixed_param));
+	cmd->vdev_id = tid_rate->vdev_id;
+	WMI_CHAR_ARRAY_TO_MAC_ADDR(tid_rate->peer_mac, &cmd->peer_macaddr);
+	cmd->tid = tid_rate->tid;
+	cmd->on_off = tid_rate->on_off;
+	cmd->bw = tid_rate->bw;
+	cmd->retry_count = tid_rate->retry_count;
+
+	buf_ptr += sizeof(wmi_peer_tid_rate_custom_cmd_fixed_param);
+	WMITLV_SET_HDR(buf_ptr, WMITLV_TAG_ARRAY_UINT32,
+		       (tid_rate->num_rate_code * sizeof(uint32_t)));
+	rate_codes = (uint32_t *) (buf_ptr + WMI_TLV_HDR_SIZE);
+	WMA_LOGI("VDEV ID: %d tid: %d on_off: %d",
+		 cmd->vdev_id, cmd->tid, cmd->on_off);
+	WMA_LOGI("num of rate_codes = %d", tid_rate->num_rate_code);
+	for (i = 0; (i < tid_rate->num_rate_code && i < MAX_RATE_CODE_NUM); i++) {
+		rate_codes[i] = tid_rate->rate_codes[i];
+		WMA_LOGI("%d,", tid_rate->rate_codes[i]);
+	}
+
+	if (wmi_unified_cmd_send(wma_handle->wmi_handle, wmi_buf, len,
+				 WMI_PEER_TID_RATE_CUSTOM_CMDID)) {
+		WMA_LOGP("Failed to send tid rate config command");
+		wmi_buf_free(wmi_buf);
+		return;
+	}
+}
+#endif /* WLAN_PEER_TID_RATE_CTRL */
+
 VOS_STATUS  wma_scan_probe_setoui(tp_wma_handle wma,
 		tSirScanMacOui *psetoui)
 {
@@ -37477,6 +37547,12 @@ VOS_STATUS wma_mc_process_msg(v_VOID_t *vos_context, vos_msg_t *msg)
 			break;
 		case WDA_SPECTRAL_SCAN_CONFIG_CMDID:
 			wma_spectral_scan_config(wma_handle, msg->bodyptr);
+			vos_mem_free(msg->bodyptr);
+			break;
+#endif
+#ifdef WLAN_PEER_TID_RATE_CTRL
+		case SIR_HAL_PEER_TID_RATE_CUSTOM:
+			wma_process_peer_tid_rate_custom_cmd(wma_handle, msg->bodyptr);
 			vos_mem_free(msg->bodyptr);
 			break;
 #endif
