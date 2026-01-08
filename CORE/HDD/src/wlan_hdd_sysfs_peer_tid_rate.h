@@ -25,7 +25,7 @@
 
 struct hdd_adapter_s;
 
-#if defined(WLAN_PEER_TID_RATE_CTRL)
+#if defined(WLAN_SYSFS) && defined(WLAN_PEER_TID_RATE_CTRL)
 /**
  * hdd_clear_tid_rate_peer_table() - API to init peer hash table
  *

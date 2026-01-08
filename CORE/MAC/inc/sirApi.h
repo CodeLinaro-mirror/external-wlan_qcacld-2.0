@@ -8860,4 +8860,10 @@ typedef struct sir_aid_set {
 	uint8_t aid;
 } sir_aid_set_t;
 
+#ifdef WLAN_ACK_RATE_CTRL
+struct sme_ack_rate_info {
+	uint32_t vdev_id;
+	uint32_t ack_rate;
+};
+#endif
 #endif /* __SIR_API_H */

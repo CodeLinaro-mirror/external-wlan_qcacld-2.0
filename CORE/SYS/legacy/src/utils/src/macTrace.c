@@ -1016,6 +1016,9 @@ tANI_U8* macTraceGetWdaMsgString(tANI_U16 wdaMsg)
 #ifdef WLAN_PEER_TID_RATE_CTRL
 	CASE_RETURN_STRING(SIR_HAL_PEER_TID_RATE_CUSTOM);
 #endif
+#ifdef WLAN_ACK_RATE_CTRL
+	CASE_RETURN_STRING(SIR_HAL_ACK_RATE_CUSTOM);
+#endif
 	default:
 		return((tANI_U8*) "UNKNOWN");
 		break;

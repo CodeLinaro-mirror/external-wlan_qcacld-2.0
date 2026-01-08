@@ -138,6 +138,7 @@ extern int hdd_hostapd_stop (struct net_device *dev);
 #include "wlan_hdd_oemdata.h"
 #include "sirApi.h"
 #include "wlan_hdd_sysfs_peer_tid_rate.h"
+#include "wlan_hdd_sysfs_ack_rate.h"
 
 #ifdef CNSS_GENL
 #include <net/cnss_nl.h>
@@ -12611,6 +12612,7 @@ hdd_adapter_t *hdd_open_adapter(hdd_context_t *hdd_ctx,
 
 	hdd_create_tsf_file(adapter);
 	hdd_sysfs_peer_tid_rate_create(adapter);
+	hdd_sysfs_ack_rate_create(adapter);
 
 	return adapter;
 
@@ -12678,6 +12680,7 @@ VOS_STATUS hdd_close_adapter( hdd_context_t *pHddCtx, hdd_adapter_t *pAdapter,
    pAdapterNode = pCurrent;
    if( VOS_STATUS_SUCCESS == status )
    {
+      hdd_sysfs_ack_rate_destroy(pAdapter);
       hdd_sysfs_peer_tid_rate_destroy(pAdapter);
       hdd_remove_tsf_file(pAdapter);
       wlan_hdd_clear_concurrency_mode(pHddCtx, pAdapter->device_mode);
@@ -18228,6 +18231,7 @@ int hdd_wlan_startup(struct device *dev, v_VOID_t *hif_sc)
    sme_enable_aid_by_user(pHddCtx->hHal, pHddCtx->cfg_ini->aid_by_user);
 
    hdd_clear_tid_rate_peer_table();
+   hdd_reset_ack_rate_config();
 
    wlan_comp.status = 0;
    complete(&wlan_comp.wlan_start_comp);

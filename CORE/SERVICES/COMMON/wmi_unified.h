@@ -10214,6 +10214,13 @@ typedef enum {
     /* Enable/Disable using NULL frame for leaky AP  */
     WMI_VDEV_PARAM_ENABLE_NULL_FOR_LEAKY_AP,   /* 0x96 */
 
+    /*
+     * WMI command to set ACK rate
+     * valid values:
+     *	   ACK_RATE_CODE_6MBPS_OFDM (0x003):   Set 6Mbps OFDM ACK rate
+     *	   ACK_RATE_RESTORE_ORIGINAL (0xFFFF): Restore original rates
+     */
+    WMI_VDEV_PARAM_ACK_RATE = 0xCE,   /* 0xCE */
 
     /*=== ADD NEW VDEV PARAM TYPES ABOVE THIS LINE ===
      * The below vdev param types are used for prototyping, and are

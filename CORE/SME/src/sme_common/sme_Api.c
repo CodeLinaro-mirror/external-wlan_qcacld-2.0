@@ -21553,3 +21553,49 @@ eHalStatus sme_aid_set(tHalHandle hal, sir_aid_set_t *aid_set)
 
 	return status;
 }
+
+#ifdef WLAN_ACK_RATE_CTRL
+/**
+ * sme_set_ack_rate() - set ack rate
+ * @hal: Handler to HAL
+ * @vdev_id: vdev index id
+ * @ack_rate: ack rate param
+ *
+ * This function is used to set ack rate to firmware.
+ *
+ * Return: eHAL_STATUS_SUCCESS or non-zero on failure.
+ */
+eHalStatus sme_set_ack_rate(tHalHandle hal, uint32_t vdev_id,
+			    uint32_t rate)
+{
+	tpAniSirGlobal mac_ctx = PMAC_STRUCT(hal);
+	eHalStatus status = eHAL_STATUS_SUCCESS;
+	struct sme_ack_rate_info *ack_rate_info;
+	vos_msg_t msg;
+
+	ack_rate_info = vos_mem_malloc(sizeof(*ack_rate_info));
+	if (NULL == ack_rate_info) {
+		VOS_TRACE(VOS_MODULE_ID_SME, VOS_TRACE_LEVEL_ERROR,
+			  "%s: fail to alloc ack_rate_info", __func__);
+		return eHAL_STATUS_FAILURE;
+	}
+	smsLog(mac_ctx, LOG1, FL("set vdev %d ack_rate:%d"), vdev_id, rate);
+	ack_rate_info->vdev_id = vdev_id;
+	ack_rate_info->ack_rate = rate;
+
+	vos_mem_zero(&msg, sizeof(vos_msg_t));
+	msg.type = SIR_HAL_ACK_RATE_CUSTOM;
+	msg.reserved = 0;
+	msg.bodyptr = ack_rate_info;
+	status = vos_mq_post_message(VOS_MQ_ID_WDA, &msg);
+
+	if(status != eHAL_STATUS_SUCCESS) {
+		VOS_TRACE(VOS_MODULE_ID_SME, VOS_TRACE_LEVEL_ERROR,
+			  FL("Not able to post Tx fail count message to WDA"));
+		vos_mem_free(ack_rate_info);
+		return eHAL_STATUS_FAILURE;
+	}
+
+	return status;
+}
+#endif

@@ -841,6 +841,9 @@ struct sir_mgmt_msg {
 #ifdef WLAN_PEER_TID_RATE_CTRL
 #define SIR_HAL_PEER_TID_RATE_CUSTOM        (SIR_HAL_ITC_MSG_TYPES_BEGIN + 398)
 #endif
+#ifdef WLAN_ACK_RATE_CTRL
+#define SIR_HAL_ACK_RATE_CUSTOM             (SIR_HAL_ITC_MSG_TYPES_BEGIN + 399)
+#endif
 #define SIR_HAL_MSG_TYPES_END               (SIR_HAL_MSG_TYPES_BEGIN + 0x1FF)
 
 // CFG message types

@@ -513,8 +513,14 @@ ifeq ($(CONFIG_WLAN_SYNC_TSF),y)
 HDD_OBJS +=	$(HDD_SRC_DIR)/wlan_hdd_tsf.o
 endif
 
+ifeq ($(CONFIG_WLAN_SYSFS), y)
+HDD_OBJS += $(HDD_SRC_DIR)/wlan_hdd_sysfs.o
 ifeq ($(CONFIG_WLAN_PEER_TID_RATE_CTRL), y)
 HDD_OBJS += $(HDD_SRC_DIR)/wlan_hdd_sysfs_peer_tid_rate.o
+endif
+ifeq ($(CONFIG_WLAN_ACK_RATE_CTRL), y)
+HDD_OBJS += $(HDD_SRC_DIR)/wlan_hdd_sysfs_ack_rate.o
+endif
 endif
 
 ifeq ($(CONFIG_WLAN_FEATURE_NAN_DATAPATH),y)
@@ -1703,8 +1709,14 @@ ifeq ($(CONFIG_WLAN_SYNC_TSF),y)
 CDEFINES += -DWLAN_FEATURE_TSF
 endif
 
+ifeq ($(CONFIG_WLAN_SYSFS),y)
+CDEFINES += -DWLAN_SYSFS
 ifeq ($(CONFIG_WLAN_PEER_TID_RATE_CTRL),y)
 CDEFINES += -DWLAN_PEER_TID_RATE_CTRL
+endif
+ifeq ($(CONFIG_WLAN_ACK_RATE_CTRL),y)
+CDEFINES += -DWLAN_ACK_RATE_CTRL
+endif
 endif
 
 ifeq ($(CONFIG_WLAN_SYNC_TSF_PLUS), y)

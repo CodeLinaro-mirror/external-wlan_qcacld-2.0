@@ -33818,6 +33818,38 @@ static void wma_process_peer_tid_rate_custom_cmd(WMA_HANDLE handle,
 }
 #endif /* WLAN_PEER_TID_RATE_CTRL */
 
+#ifdef WLAN_ACK_RATE_CTRL
+/**
+ * wma_set_ack_rate() - set ack rate to low layer.
+ * @wma: wma handle
+ * @ack_rate: ack rate parameter
+ *
+ * This function set ack rate to low layer.
+ *
+ * Return: NONE
+ */
+static void wma_set_ack_rate(tp_wma_handle wma, struct sme_ack_rate_info *ack_rate)
+{
+	int ret = -EIO;
+
+	if (!wma || !wma->wmi_handle) {
+		WMA_LOGE(FL("Set ack rate failed"));
+		return;
+	}
+
+	WMA_LOGD("Set vdevId %d ack rate %d",
+		 ack_rate->vdev_id, ack_rate->ack_rate);
+
+	ret = wmi_unified_vdev_set_param_send(wma->wmi_handle,
+					      ack_rate->vdev_id,
+					      WMI_VDEV_PARAM_ACK_RATE,
+					      ack_rate->ack_rate);
+
+	if (ret)
+		WMA_LOGE(FL("Failed to send ack rate command"));
+}
+#endif /* WLAN_ACK_RATE_CTRL */
+
 VOS_STATUS  wma_scan_probe_setoui(tp_wma_handle wma,
 		tSirScanMacOui *psetoui)
 {
@@ -37553,6 +37585,12 @@ VOS_STATUS wma_mc_process_msg(v_VOID_t *vos_context, vos_msg_t *msg)
 #ifdef WLAN_PEER_TID_RATE_CTRL
 		case SIR_HAL_PEER_TID_RATE_CUSTOM:
 			wma_process_peer_tid_rate_custom_cmd(wma_handle, msg->bodyptr);
+			vos_mem_free(msg->bodyptr);
+			break;
+#endif
+#ifdef WLAN_ACK_RATE_CTRL
+		case SIR_HAL_ACK_RATE_CUSTOM:
+			wma_set_ack_rate(wma_handle, msg->bodyptr);
 			vos_mem_free(msg->bodyptr);
 			break;
 #endif

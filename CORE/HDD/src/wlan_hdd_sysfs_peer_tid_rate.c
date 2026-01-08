@@ -24,6 +24,7 @@
 #include <wlan_hdd_main.h>
 #include <wma.h>
 #include <qdf_crypto.h>
+#include <wlan_hdd_sysfs.h>
 
 #define MAX_TID_VALUE			7
 #define MAX_TID_SIZE_FOR_CUSTOM		2
@@ -178,29 +179,6 @@ hdd_sysfs_peer_tid_rate_show(struct device *dev,
 	vos_ssr_unprotect(__func__);
 
 	return err_size;
-}
-
-static int
-hdd_sysfs_validate_and_copy_buf(char *dest_buf, size_t dest_buf_size,
-				char const *source_buf, size_t source_buf_size)
-{
-	if (source_buf_size > (dest_buf_size - 1)) {
-		hddLog(VOS_TRACE_LEVEL_ERROR,
-		       FL("Command length is larger than %zu bytes"),
-		       dest_buf_size);
-		return -EINVAL;
-	}
-
-	/* sysfs already provides kernel space buffer so copy from user
-	 * is not needed. Doing this extra copy operation just to ensure
-	 * the local buf is properly null-terminated.
-	 */
-	strscpy(dest_buf, source_buf, dest_buf_size);
-	/* default 'echo' cmd takes new line character to here */
-	if (dest_buf[source_buf_size - 1] == '\n')
-		dest_buf[source_buf_size - 1] = '\0';
-
-	return 0;
 }
 
 static ssize_t
