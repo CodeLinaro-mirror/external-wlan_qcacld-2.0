@@ -42,9 +42,9 @@ BRIEF DESCRIPTION:
 #define QWLAN_VERSION_MINOR            5
 #define QWLAN_VERSION_PATCH            25
 #define QWLAN_VERSION_EXTRA            ""
-#define QWLAN_VERSION_BUILD            70
+#define QWLAN_VERSION_BUILD            71
 
-#define QWLAN_VERSIONSTR               "4.5.25.70"
+#define QWLAN_VERSIONSTR               "4.5.25.71"
 
 
 #define AR6320_REV1_VERSION             0x5000000
