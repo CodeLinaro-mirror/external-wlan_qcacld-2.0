@@ -205,6 +205,20 @@ tSirRetStatus limSendSwitchChnlParams(tpAniSirGlobal pMac,
     pChnlParams->peSessionId = peSessionId;
     pChnlParams->vhtCapable = pSessionEntry->vhtCapability;
     pChnlParams->dot11_mode = pSessionEntry->dot11mode;
+    switch (pSessionEntry->dot11mode) {
+    	case WNI_CFG_DOT11_MODE_11A:
+    		if (IS_24G_CH(chnlNumber))
+    			pChnlParams->dot11_mode = WNI_CFG_DOT11_MODE_11G;
+    		break;
+    	case WNI_CFG_DOT11_MODE_11B:
+    	case WNI_CFG_DOT11_MODE_11G:
+    	case WNI_CFG_DOT11_MODE_11G_ONLY:
+    		if (IS_5G_CH(chnlNumber))
+    			pChnlParams->dot11_mode = WNI_CFG_DOT11_MODE_11A;
+    		break;
+    	default:
+    		break;
+    }
 
     /*Set DFS flag for DFS channel*/
     if (vos_nv_getChannelEnabledState(chnlNumber) == NV_CHANNEL_DFS)
